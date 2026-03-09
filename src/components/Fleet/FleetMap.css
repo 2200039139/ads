@@ -1,0 +1,786 @@
+/* Fleet Map - Rural/Village Theme, 100km Coverage */
+.fleet-map {
+  width: 100%;
+  margin: 20px 0;
+  position: relative;
+}
+
+.map-container {
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  border: 1px solid #e8f0e8;
+}
+
+/* ===== MAP HEADER ===== */
+.map-header {
+  padding: 16px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8f0e8;
+}
+
+.map-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.animate-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: #f5faf5;
+  border: 1px solid #d4e6d4;
+  border-radius: 40px;
+  color: #2d5a2d;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.animate-btn svg {
+  font-size: 0.75rem;
+  color: #2d5a2d;
+}
+
+.animate-btn:hover {
+  background: #e8f0e8;
+  border-color: #4a7a4a;
+  color: #1e3b1e;
+}
+
+.animate-btn.active {
+  background: #2d5a2d;
+  border-color: #2d5a2d;
+  color: white;
+}
+
+.animate-btn.active svg {
+  color: white;
+}
+
+/* Map Legend */
+.map-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #4a5a4a;
+}
+
+.legend-icon {
+  font-size: 0.7rem;
+}
+
+.legend-icon.active-fleet {
+  color: #2d5a2d;
+}
+
+.legend-icon.route {
+  color: #8ba38b;
+}
+
+.legend-icon.hotspot {
+  color: #b38b4a;
+}
+
+.legend-icon.rural {
+  color: #6b8c6b;
+}
+
+/* ===== RURAL MAP BACKGROUND ===== */
+.map-placeholder {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: linear-gradient(145deg, #f0f7f0, #e8f0e8);
+  overflow: hidden;
+}
+
+.rural-background {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Grid Lines */
+.grid-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(45, 90, 45, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 90, 45, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Topography */
+.topography {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle at 30% 40%, rgba(107, 140, 107, 0.03) 2px, transparent 2px),
+                    radial-gradient(circle at 70% 60%, rgba(107, 140, 107, 0.03) 2px, transparent 2px),
+                    radial-gradient(circle at 50% 30%, rgba(107, 140, 107, 0.03) 2px, transparent 2px);
+  background-size: 30px 30px;
+}
+
+/* Farmlands */
+.farmlands {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.field-pattern {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: repeating-linear-gradient(45deg, rgba(74, 122, 74, 0.1) 0px, rgba(74, 122, 74, 0.1) 2px, transparent 2px, transparent 8px);
+  border-radius: 12px;
+  transform: rotate(45deg);
+}
+
+/* Water Bodies */
+.water-bodies {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lake {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: rgba(148, 197, 255, 0.15);
+  border-radius: 50% 40% 50% 40%;
+  border: 1px dashed rgba(74, 144, 226, 0.3);
+}
+
+.pond {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: rgba(148, 197, 255, 0.2);
+  border-radius: 60% 40% 50% 50%;
+  border: 1px dashed rgba(74, 144, 226, 0.3);
+}
+
+.river {
+  position: absolute;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(74, 144, 226, 0.2), rgba(74, 144, 226, 0.1));
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+/* Town Center - Agrippalli */
+.town-center {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 20;
+}
+
+.town-pulse {
+  width: 20px;
+  height: 20px;
+  background: #2d5a2d;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 rgba(45, 90, 45, 0.4);
+  animation: townPulse 2s infinite;
+}
+
+@keyframes townPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(45, 90, 45, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(45, 90, 45, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(45, 90, 45, 0);
+  }
+}
+
+.town-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1e3b1e;
+  background: white;
+  padding: 4px 12px;
+  border-radius: 30px;
+  border: 1px solid #d4e6d4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  white-space: nowrap;
+}
+
+/* Village Markers */
+.village-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 15;
+}
+
+.village-icon {
+  font-size: 1rem;
+  color: #6b8c6b;
+  background: white;
+  padding: 6px;
+  border-radius: 50%;
+  border: 1px solid #d4e6d4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+.village-marker:hover .village-icon {
+  transform: scale(1.2);
+  color: #2d5a2d;
+  border-color: #2d5a2d;
+}
+
+.village-label {
+  font-size: 0.6rem;
+  color: #4a5a4a;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid #e0e8e0;
+  white-space: nowrap;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* Village Type Variations */
+.village-marker.temple .village-icon {
+  color: #b38b4a;
+}
+
+.village-marker.market .village-icon {
+  color: #d49b3b;
+}
+
+.village-marker.farm .village-icon {
+  color: #7cb342;
+}
+
+.village-marker.forest .village-icon {
+  color: #558b2f;
+}
+
+.village-marker.water .village-icon {
+  color: #4a90e2;
+}
+
+/* Route SVG */
+.route-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.route-path {
+  fill: none;
+  stroke: #8ba38b;
+  stroke-width: 2;
+  stroke-dasharray: 6, 6;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.route-path.rural {
+  stroke: #6b8c6b;
+}
+
+.route-path.highway {
+  stroke: #4a6b8c;
+}
+
+.route-path.selected {
+  stroke: #2d5a2d;
+  stroke-width: 3;
+  stroke-dasharray: none;
+  opacity: 1;
+  filter: drop-shadow(0 2px 6px rgba(45, 90, 45, 0.2));
+}
+
+.connector-path {
+  fill: none;
+  stroke: #a8c6a8;
+  stroke-width: 1.5;
+  stroke-dasharray: 4, 4;
+  opacity: 0.3;
+}
+
+/* Coverage Radius - 100km */
+.coverage-radius {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.radius-circle {
+  width: 280px;
+  height: 280px;
+  border: 2px dashed rgba(45, 90, 45, 0.2);
+  border-radius: 50%;
+  animation: radiusPulse 4s ease-in-out infinite;
+}
+
+@keyframes radiusPulse {
+  0%, 100% {
+    transform: scale(1);
+    border-color: rgba(45, 90, 45, 0.2);
+  }
+  50% {
+    transform: scale(1.02);
+    border-color: rgba(45, 90, 45, 0.3);
+  }
+}
+
+.radius-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #2d5a2d;
+  background: white;
+  padding: 4px 12px;
+  border-radius: 30px;
+  border: 1px solid #d4e6d4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* Fleet Vehicles */
+.fleet-vehicles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 25;
+}
+
+.fleet-vehicles.animating .vehicle-marker {
+  animation: moveOnRoute 20s linear infinite;
+}
+
+.vehicle-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 30;
+}
+
+.vehicle-marker:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.vehicle-icon {
+  font-size: 1.2rem;
+  color: #2d5a2d;
+  filter: drop-shadow(0 2px 4px rgba(45, 90, 45, 0.2));
+  animation: vehicleBounce 2s ease-in-out infinite;
+}
+
+@keyframes vehicleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes moveOnRoute {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+/* ===== MAP FOOTER ===== */
+.map-footer {
+  padding: 16px 20px;
+  background: #ffffff;
+  border-top: 1px solid #e8f0e8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.coverage-badge {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 4px 14px;
+  background: #f5faf5;
+  border: 1px solid #d4e6d4;
+  border-radius: 30px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #2d5a2d;
+}
+
+.map-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.map-action-btn {
+  padding: 6px 16px;
+  background: #ffffff;
+  border: 1px solid #d4e6d4;
+  border-radius: 30px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #4a5a4a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.map-action-btn:hover {
+  background: #2d5a2d;
+  border-color: #2d5a2d;
+  color: white;
+}
+
+/* ===== ROUTE INFO PANEL ===== */
+.route-info-panel {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 320px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e8f0e8;
+  z-index: 100;
+}
+
+.route-info-panel h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e3b1e;
+  margin-bottom: 8px;
+}
+
+.route-info-panel p {
+  font-size: 0.75rem;
+  color: #5a6e5a;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.route-stats.rural-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #f5faf5;
+  border-radius: 16px;
+}
+
+.route-stats .stat {
+  text-align: center;
+}
+
+.route-stats .stat span {
+  display: block;
+  font-size: 0.6rem;
+  color: #6b7e6b;
+  margin-bottom: 4px;
+}
+
+.route-stats .stat strong {
+  font-size: 0.85rem;
+  color: #1e3b1e;
+  font-weight: 700;
+}
+
+.route-type {
+  text-transform: capitalize;
+  background: #e8f0e8;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.7rem !important;
+}
+
+.village-list {
+  margin-bottom: 20px;
+}
+
+.village-list span {
+  display: block;
+  font-size: 0.65rem;
+  color: #6b7e6b;
+  margin-bottom: 8px;
+}
+
+.village-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.village-tags span {
+  padding: 4px 12px;
+  background: #f5faf5;
+  border: 1px solid #d4e6d4;
+  border-radius: 30px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: #2d5a2d;
+  margin: 0;
+}
+
+.route-book-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #2d5a2d;
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.2s ease;
+  border: 1px solid #2d5a2d;
+}
+
+.route-book-btn:hover {
+  background: #1e3b1e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(45, 90, 45, 0.15);
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .map-placeholder {
+    height: 400px;
+  }
+
+  .map-header {
+    padding: 12px 16px;
+  }
+
+  .map-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .animate-btn {
+    padding: 6px 16px;
+    font-size: 0.7rem;
+  }
+
+  .map-legend {
+    gap: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    width: 100%;
+    scrollbar-width: thin;
+  }
+
+  .map-legend::-webkit-scrollbar {
+    height: 2px;
+  }
+
+  .map-legend::-webkit-scrollbar-thumb {
+    background: #2d5a2d;
+    border-radius: 10px;
+  }
+
+  .legend-item {
+    flex: 0 0 auto;
+    font-size: 0.6rem;
+  }
+
+  .town-label {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+  }
+
+  .village-icon {
+    font-size: 0.9rem;
+    padding: 4px;
+  }
+
+  .village-label {
+    font-size: 0.55rem;
+    padding: 2px 6px;
+  }
+
+  .vehicle-icon {
+    font-size: 1rem;
+  }
+
+  .radius-circle {
+    width: 200px;
+    height: 200px;
+  }
+
+  .map-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 16px;
+  }
+
+  .coverage-badge {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .badge {
+    flex: 0 0 auto;
+    padding: 3px 12px;
+    font-size: 0.6rem;
+  }
+
+  .map-actions {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .map-action-btn {
+    flex: 0 0 auto;
+    padding: 5px 14px;
+    font-size: 0.6rem;
+  }
+
+  .route-info-panel {
+    position: fixed;
+    top: auto;
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+    max-width: none;
+    padding: 20px;
+  }
+
+  .route-stats.rural-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-placeholder {
+    height: 350px;
+  }
+
+  .town-label {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+  }
+
+  .village-icon {
+    font-size: 0.8rem;
+    padding: 3px;
+  }
+
+  .village-label {
+    display: none;
+  }
+
+  .radius-circle {
+    width: 160px;
+    height: 160px;
+  }
+
+  .radius-label {
+    font-size: 0.6rem;
+    padding: 3px 10px;
+  }
+
+  .route-info-panel {
+    padding: 16px;
+  }
+
+  .route-info-panel h4 {
+    font-size: 1rem;
+  }
+
+  .route-stats .stat strong {
+    font-size: 0.8rem;
+  }
+
+  .village-tags span {
+    padding: 3px 10px;
+    font-size: 0.55rem;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .fleet-map {
+    break-inside: avoid;
+  }
+
+  .animate-btn,
+  .map-action-btn,
+  .route-book-btn {
+    display: none;
+  }
+
+  .map-placeholder {
+    border: 1px solid #ccc;
+  }
+
+  .route-path {
+    stroke: #000;
+    stroke-dasharray: none;
+  }
+
+  .vehicle-marker,
+  .hotspot-pulse,
+  .town-pulse {
+    display: none;
+  }
+}

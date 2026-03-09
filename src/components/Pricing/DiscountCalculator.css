@@ -1,0 +1,656 @@
+/* src/components/Pricing/DiscountCalculator.css */
+
+/* ===== VARIABLES ===== */
+:root {
+  --primary: #4361ee;
+  --primary-light: #4895ef;
+  --primary-soft: #e2eafc;
+  --primary-gradient: linear-gradient(135deg, #4361ee, #3a0ca3);
+  --accent: #f72585;
+  --accent-soft: #ffe5f0;
+  --success: #4cc9f0;
+  --success-soft: #e3f2fd;
+  --warning: #f8961e;
+  --warning-soft: #fff3e0;
+  --danger: #f94144;
+  --danger-soft: #ffe5e5;
+  
+  --text-dark: #2b2d42;
+  --text-medium: #4a4e69;
+  --text-light: #8d99ae;
+  --text-white: #ffffff;
+  --text-muted: #6c757d;
+  
+  --bg-light: #f8f9fa;
+  --bg-white: #ffffff;
+  --bg-soft: #f1f3f5;
+  
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.03);
+  --shadow-colored: 0 4px 6px rgba(67, 97, 238, 0.1);
+  
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+  
+  --transition: all 0.2s ease;
+  --transition-bounce: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1rem;
+  --spacing-xl: 1.25rem;
+}
+
+/* ===== DISCOUNT CALCULATOR ===== */
+.discount-calculator {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-md);
+  max-width: 500px;
+  margin: 0 auto;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* ===== CALCULATOR HEADER ===== */
+.calculator-header {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.header-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--primary-gradient);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-xs);
+  color: var(--text-white);
+  font-size: 1rem;
+}
+
+.calculator-header h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.1rem;
+}
+
+.calculator-header p {
+  font-size: 0.65rem;
+  color: var(--text-light);
+  margin: 0;
+}
+
+/* ===== CALCULATOR BODY ===== */
+.calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Input Groups */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.input-group label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 0.1rem;
+}
+
+.input-icon {
+  color: var(--primary);
+  font-size: 0.65rem;
+}
+
+.days-badge {
+  margin-left: auto;
+  font-size: 0.55rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-full);
+}
+
+/* Range Input */
+.range-input {
+  position: relative;
+  padding: 0.1rem 0;
+}
+
+.duration-slider {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary) var(--value, 0%), var(--bg-soft) var(--value, 0%));
+  border-radius: var(--radius-full);
+  outline: none;
+}
+
+.duration-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--primary);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-bounce);
+  border: 2px solid var(--text-white);
+}
+
+.duration-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: var(--shadow-colored);
+}
+
+.duration-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--primary);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  border: 2px solid var(--text-white);
+}
+
+.range-markers {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.marker {
+  position: absolute;
+  width: 2px;
+  height: 8px;
+  background: var(--text-light);
+  border-radius: var(--radius-full);
+  transform: translateX(-50%);
+  opacity: 0.3;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.5rem;
+  color: var(--text-light);
+  margin-top: 0.2rem;
+  padding: 0 0.2rem;
+}
+
+/* Vehicle Selector */
+.vehicle-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.vehicle-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--bg-soft);
+  color: var(--text-medium);
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vehicle-btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--text-white);
+  transform: scale(1.1);
+}
+
+.vehicle-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.vehicle-count {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 40px;
+  text-align: center;
+}
+
+.vehicle-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-top: 0.2rem;
+}
+
+.discount-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.55rem;
+  color: var(--success);
+  background: var(--success-soft);
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-full);
+}
+
+.discount-hint svg {
+  font-size: 0.45rem;
+}
+
+/* Price Select */
+.price-select {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--bg-soft);
+  border-radius: var(--radius-md);
+  font-size: 0.7rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.price-select:hover {
+  border-color: var(--primary);
+  background: var(--bg-white);
+}
+
+.price-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-colored);
+}
+
+/* Calculate Button */
+.calculate-discount-btn {
+  background: var(--primary-gradient);
+  color: var(--text-white);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.calculate-discount-btn:hover {
+  box-shadow: var(--shadow-colored);
+  transform: translateY(-2px);
+}
+
+/* ===== DISCOUNT RESULT ===== */
+.discount-result {
+  margin-top: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  background: var(--bg-soft);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xs);
+}
+
+.result-header h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.discount-percentage-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--success);
+  background: var(--success-soft);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Price Breakdown */
+.price-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-bottom: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  background: var(--bg-white);
+  border-radius: var(--radius-sm);
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.15rem 0;
+  font-size: 0.6rem;
+  color: var(--text-medium);
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.03);
+}
+
+.breakdown-row:last-child {
+  border-bottom: none;
+}
+
+.breakdown-row.discount {
+  color: var(--success);
+}
+
+.breakdown-row.total {
+  font-weight: 600;
+  color: var(--primary);
+  padding-top: 0.2rem;
+  margin-top: 0.1rem;
+  border-top: 2px dashed var(--primary-soft);
+}
+
+.breakdown-row.final {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.7rem;
+  padding-top: 0.2rem;
+  margin-top: 0.1rem;
+  border-top: 2px solid var(--primary);
+}
+
+.base-price {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.discount-amount {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--success);
+}
+
+.saved-amount {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.final-price {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.base-price svg,
+.discount-amount svg,
+.saved-amount svg,
+.final-price svg {
+  font-size: 0.5rem;
+}
+
+/* Discount Actions */
+.discount-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.get-quote-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.4rem;
+  background: var(--primary);
+  color: var(--text-white);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.65rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.get-quote-btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.get-quote-btn svg {
+  font-size: 0.6rem;
+}
+
+.price-note {
+  font-size: 0.5rem;
+  color: var(--text-light);
+  margin: 0;
+  text-align: center;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .discount-calculator {
+    max-width: 100%;
+  }
+}
+
+/* Mobile Landscape */
+@media (max-width: 576px) {
+  .vehicle-selector {
+    gap: 0.25rem;
+  }
+  
+  .vehicle-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+  
+  .vehicle-count {
+    font-size: 0.9rem;
+    min-width: 30px;
+  }
+  
+  .discount-hint {
+    font-size: 0.5rem;
+  }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+  .discount-calculator {
+    padding: var(--spacing-sm);
+  }
+  
+  .header-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+  
+  .calculator-header h3 {
+    font-size: 0.85rem;
+  }
+  
+  .input-group label {
+    font-size: 0.65rem;
+  }
+  
+  .days-badge {
+    font-size: 0.5rem;
+  }
+  
+  .range-labels {
+    font-size: 0.45rem;
+  }
+  
+  .price-select {
+    font-size: 0.65rem;
+    padding: 0.35rem 0.4rem;
+  }
+  
+  .calculate-discount-btn {
+    font-size: 0.7rem;
+    padding: 0.35rem;
+  }
+  
+  .result-header h4 {
+    font-size: 0.7rem;
+  }
+  
+  .discount-percentage-badge {
+    font-size: 0.65rem;
+  }
+  
+  .breakdown-row {
+    font-size: 0.55rem;
+  }
+  
+  .breakdown-row.final {
+    font-size: 0.65rem;
+  }
+  
+  .final-price {
+    font-size: 0.75rem;
+  }
+  
+  .get-quote-btn {
+    font-size: 0.6rem;
+    padding: 0.35rem;
+  }
+}
+
+/* Very Small Mobile */
+@media (max-width: 360px) {
+  .vehicle-selector {
+    flex-wrap: wrap;
+  }
+  
+  .vehicle-note {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .breakdown-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
+  
+  .breakdown-row span:first-child {
+    width: 100%;
+  }
+  
+  .breakdown-row span:last-child {
+    align-self: flex-end;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .discount-calculator,
+  .discount-result,
+  .calculate-discount-btn,
+  .get-quote-btn,
+  .duration-slider::-webkit-slider-thumb,
+  .discount-percentage-badge {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-white: #1a1a2a;
+    --bg-soft: #2a2a3a;
+    --text-dark: #e0e0e0;
+    --text-medium: #b0b0b0;
+    --text-light: #808080;
+    --primary-soft: #2a3a5a;
+    --success-soft: #1a3a3a;
+  }
+  
+  .price-select {
+    background: var(--bg-white);
+    color: var(--text-dark);
+  }
+  
+  .price-breakdown {
+    background: var(--bg-soft);
+  }
+  
+  .discount-hint {
+    background: var(--bg-white);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .discount-calculator {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .calculate-discount-btn,
+  .get-quote-btn,
+  .vehicle-btn,
+  .duration-slider {
+    display: none;
+  }
+}

@@ -1,0 +1,139 @@
+/* Login Required Styles */
+.login-required {
+  text-align: center;
+  padding: 40px;
+  background: var(--light);
+  border-radius: 16px;
+  border: 2px dashed var(--border);
+  margin-bottom: 30px;
+}
+
+.lock-icon-large {
+  font-size: 3rem;
+  color: var(--gray);
+  margin-bottom: 20px;
+}
+
+.login-required h3 {
+  font-size: 1.3rem;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.login-required p {
+  color: var(--gray);
+  margin-bottom: 25px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.auth-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.login-btn-large,
+.register-btn-large {
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.login-btn-large {
+  background: var(--primary);
+  color: white;
+}
+
+.login-btn-large:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.register-btn-large {
+  background: white;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.register-btn-large:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.guest-note {
+  font-size: 0.85rem;
+}
+
+.guest-note a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.guest-note a:hover {
+  text-decoration: underline;
+}
+
+/* Login Prompt */
+.login-prompt {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.prompt-content h3 {
+  font-size: 1.2rem;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.prompt-content p {
+  color: var(--gray);
+  margin-bottom: 25px;
+}
+
+.prompt-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.prompt-login-btn,
+.prompt-register-btn {
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.prompt-login-btn {
+  background: var(--primary);
+  color: white;
+}
+
+.prompt-login-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.prompt-register-btn {
+  background: white;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.prompt-register-btn:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+}

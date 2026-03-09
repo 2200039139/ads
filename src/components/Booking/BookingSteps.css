@@ -1,0 +1,546 @@
+/* Booking Steps - Light Theme, Mobile Responsive, Side by Side */
+.booking-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  padding: 24px 32px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  border: 1px solid #f0f4f8;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+/* Step Item */
+.step-item {
+  flex: 1;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.step-icon-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.step-icon {
+  width: 48px;
+  height: 48px;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5e6f8c;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Step Info */
+.step-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-number {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #5e6f8c;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.step-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1e2b3c;
+  margin: 0 0 2px 0;
+}
+
+.step-description {
+  font-size: 0.7rem;
+  color: #5e6f8c;
+  margin: 0;
+}
+
+/* Active Step */
+.step-item.active .step-icon {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.15);
+}
+
+.step-item.active .step-name {
+  color: #2563eb;
+}
+
+.step-item.active .step-number {
+  color: #2563eb;
+}
+
+/* Completed Step */
+.step-item.completed .step-icon {
+  background: #10b981;
+  border-color: #10b981;
+  color: white;
+}
+
+.step-item.completed .step-name {
+  color: #0f6e3f;
+}
+
+.step-item.completed .step-number {
+  color: #10b981;
+}
+
+/* Step Connector */
+.step-connector {
+  flex: 0.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.connector-line {
+  width: 100%;
+  height: 2px;
+  background: #e2e8f0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.step-connector.active .connector-line {
+  background: #2563eb;
+}
+
+.step-connector.active .connector-line::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: #2563eb;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+/* ===== MOBILE RESPONSIVE - SIDE BY SIDE WITH SCROLL ===== */
+@media (max-width: 768px) {
+  .booking-steps {
+    padding: 16px 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 16px;
+    justify-content: flex-start;
+    scrollbar-width: thin;
+    position: relative;
+    margin-bottom: 24px;
+  }
+
+  /* Custom Scrollbar */
+  .booking-steps::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .booking-steps::-webkit-scrollbar-track {
+    background: #f0f4f8;
+    border-radius: 10px;
+  }
+
+  .booking-steps::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 10px;
+  }
+
+  /* Step Item - Side by Side */
+  .step-item {
+    flex: 0 0 auto;
+    min-width: 200px;
+    padding: 8px 0;
+  }
+
+  .step-icon-wrapper {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 0.95rem;
+  }
+
+  .step-info {
+    flex: 1;
+  }
+
+  .step-name {
+    font-size: 0.8rem;
+  }
+
+  .step-description {
+    font-size: 0.65rem;
+  }
+
+  /* Connector - Smaller on Mobile */
+  .step-connector {
+    flex: 0 0 auto;
+    padding: 0 4px;
+  }
+
+  .connector-line {
+    width: 30px;
+  }
+
+  /* Scroll Indicator */
+  .booking-steps::after {
+    content: '←→';
+    position: absolute;
+    right: 16px;
+    top: -8px;
+    background: #2563eb;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 30px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    opacity: 0.9;
+    pointer-events: none;
+    animation: slideHint 2s infinite;
+  }
+
+  @keyframes slideHint {
+    0%, 100% { transform: translateX(0); opacity: 0.9; }
+    50% { transform: translateX(-5px); opacity: 1; }
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .booking-steps {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .step-item {
+    min-width: 180px;
+  }
+
+  .step-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+  }
+
+  .step-number {
+    font-size: 0.6rem;
+  }
+
+  .step-name {
+    font-size: 0.75rem;
+  }
+
+  .step-description {
+    font-size: 0.6rem;
+  }
+
+  .connector-line {
+    width: 25px;
+  }
+
+  .booking-steps::after {
+    font-size: 0.55rem;
+    padding: 2px 6px;
+    right: 12px;
+    top: -6px;
+  }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 360px) {
+  .booking-steps {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .step-item {
+    min-width: 160px;
+  }
+
+  .step-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .step-name {
+    font-size: 0.7rem;
+  }
+
+  .step-description {
+    font-size: 0.55rem;
+  }
+
+  .connector-line {
+    width: 20px;
+  }
+}
+
+/* ===== DESKTOP OPTIMIZATION ===== */
+@media (min-width: 769px) {
+  .booking-steps {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .step-item {
+    display: flex;
+    align-items: center;
+  }
+
+  .step-icon-wrapper {
+    flex-direction: row;
+  }
+
+  /* Hover Effects */
+  .step-item:hover .step-icon {
+    border-color: #2563eb;
+    color: #2563eb;
+    transform: translateY(-2px);
+  }
+
+  .step-item.active:hover .step-icon {
+    background: #2563eb;
+    color: white;
+  }
+
+  .step-item.completed:hover .step-icon {
+    background: #10b981;
+    color: white;
+  }
+}
+
+/* ===== VERTICAL MOBILE LAYOUT ALTERNATIVE ===== */
+@media (max-width: 768px) and (orientation: portrait) {
+  .booking-steps {
+    display: flex;
+    flex-direction: row; /* Keep side by side, not vertical */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+}
+
+/* ===== STEPPER WITH NUMBERS VARIANT ===== */
+.booking-steps.numeric .step-icon {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.booking-steps.numeric .step-item:not(.completed):not(.active) .step-icon {
+  background: #f8fafc;
+  color: #5e6f8c;
+}
+
+/* ===== LIGHT THEME ENHANCEMENTS ===== */
+.booking-steps {
+  background: #ffffff;
+  border: 1px solid #f0f4f8;
+}
+
+.step-icon {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #5e6f8c;
+}
+
+.step-number {
+  color: #5e6f8c;
+}
+
+.step-name {
+  color: #1e2b3c;
+}
+
+.step-description {
+  color: #5e6f8c;
+}
+
+/* Active Step */
+.step-item.active .step-icon {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.15);
+}
+
+.step-item.active .step-name {
+  color: #2563eb;
+}
+
+.step-item.active .step-number {
+  color: #2563eb;
+}
+
+/* Completed Step */
+.step-item.completed .step-icon {
+  background: #10b981;
+  border-color: #10b981;
+  color: white;
+}
+
+.step-item.completed .step-name {
+  color: #0f6e3f;
+}
+
+.step-item.completed .step-number {
+  color: #10b981;
+}
+
+/* Connector */
+.connector-line {
+  background: #e2e8f0;
+}
+
+.step-connector.active .connector-line {
+  background: #2563eb;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes stepPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.2);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+  }
+}
+
+.step-item.active .step-icon {
+  animation: stepPulse 2s infinite;
+}
+
+/* ===== TOUCH DEVICE OPTIMIZATIONS ===== */
+@media (hover: none) and (pointer: coarse) {
+  .booking-steps {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .step-item.active .step-icon {
+    animation: none;
+  }
+
+  .step-item:active {
+    opacity: 0.9;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .booking-steps {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    page-break-inside: avoid;
+  }
+
+  .step-icon {
+    border: 1px solid #000;
+    color: #000;
+    background: none;
+  }
+
+  .step-item.active .step-icon,
+  .step-item.completed .step-icon {
+    background: none;
+    border: 2px solid #000;
+    color: #000;
+  }
+
+  .connector-line {
+    background: #000;
+  }
+
+  .booking-steps::after {
+    display: none;
+  }
+}
+
+/* ===== DARK MODE SUPPORT - LIGHT THEME ONLY ===== */
+@media (prefers-color-scheme: dark) {
+  .booking-steps {
+    background: #ffffff;
+    border-color: #f0f4f8;
+  }
+
+  .step-icon {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #5e6f8c;
+  }
+
+  .step-name {
+    color: #1e2b3c;
+  }
+
+  .step-number,
+  .step-description {
+    color: #5e6f8c;
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+  .step-icon,
+  .connector-line,
+  .step-item,
+  .booking-steps::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Focus States */
+.step-item:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ===== RTL SUPPORT ===== */
+[dir="rtl"] .booking-steps {
+  direction: rtl;
+}
+
+[dir="rtl"] .step-icon-wrapper {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .booking-steps::after {
+  left: 16px;
+  right: auto;
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .step-connector.active .connector-line::after {
+  left: 0;
+  right: auto;
+}

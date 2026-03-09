@@ -1,0 +1,123 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  background: var(--background);
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  z-index: 1000;
+  transition: all 0.3s ease;
+  animation: float 3s ease-in-out infinite;
+}
+
+.whatsapp-float:hover {
+  background: #128C7E;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-icon {
+  font-size: 24px;
+}
+
+.whatsapp-text {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Quick Contact Sidebar */
+.quick-contact-sidebar {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+}
+
+.quick-contact-btn {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding: 15px 8px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-contact-btn.phone {
+  background: var(--primary);
+  border-radius: 8px 0 0 8px;
+}
+
+.quick-contact-btn.quote {
+  background: var(--secondary);
+  border-radius: 8px 0 0 8px;
+}
+
+.quick-contact-btn:hover {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    bottom: 70px;
+    right: 10px;
+    padding: 10px 15px;
+  }
+
+  .whatsapp-text {
+    display: none;
+  }
+
+  .quick-contact-sidebar {
+    display: none;
+  }
+
+  .whatsapp-float:hover .whatsapp-text {
+    display: block;
+    position: absolute;
+    right: 60px;
+    background: #25D366;
+    padding: 5px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+}

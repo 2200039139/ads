@@ -1,0 +1,764 @@
+/* src/components/Services/PricingCalculator.css */
+
+/* ===== VARIABLES ===== */
+:root {
+  --primary: #4361ee;
+  --primary-light: #4895ef;
+  --primary-soft: #e2eafc;
+  --accent: #f72585;
+  --accent-soft: #ffe5f0;
+  --success: #4cc9f0;
+  --success-soft: #e3f2fd;
+  --warning: #f8961e;
+  --warning-soft: #fff3e0;
+  --danger: #f94144;
+  --danger-soft: #ffe5e5;
+  
+  --text-dark: #2b2d42;
+  --text-medium: #4a4e69;
+  --text-light: #8d99ae;
+  --text-white: #ffffff;
+  
+  --bg-light: #f8f9fa;
+  --bg-white: #ffffff;
+  --bg-soft: #f1f3f5;
+  
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.03);
+  
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+  
+  --transition: all 0.2s ease;
+  
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1rem;
+}
+
+/* ===== PRICING CALCULATOR ===== */
+.pricing-calculator {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-md);
+  max-width: 500px;
+  margin: 0 auto;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* ===== CALCULATOR HEADER ===== */
+.calculator-header {
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+}
+
+.calculator-header h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.calculator-header h3 svg {
+  font-size: 0.8rem;
+}
+
+.calculator-header p {
+  font-size: 0.65rem;
+  color: var(--text-light);
+  margin: 0;
+}
+
+/* ===== VEHICLE INFO BANNER ===== */
+.vehicle-info-banner {
+  background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  border: 1px solid rgba(67, 97, 238, 0.1);
+}
+
+.vehicle-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-white);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.vehicle-details {
+  flex: 1;
+}
+
+.vehicle-label {
+  display: block;
+  font-size: 0.6rem;
+  color: var(--text-medium);
+  margin-bottom: 0.1rem;
+}
+
+.vehicle-number {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-right: 0.25rem;
+}
+
+.vehicle-model {
+  font-size: 0.6rem;
+  color: var(--text-medium);
+}
+
+.vehicle-status {
+  font-size: 0.55rem;
+  font-weight: 600;
+  color: var(--success);
+  background: var(--success-soft);
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+/* ===== CALCULATOR FORM ===== */
+.calculator-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Input Groups */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.input-group label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.input-group label svg {
+  color: var(--primary);
+  font-size: 0.65rem;
+}
+
+.min-badge {
+  margin-left: auto;
+  font-size: 0.55rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-full);
+}
+
+/* Selected Format */
+.selected-format {
+  background: var(--bg-soft);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.format-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.format-price {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-full);
+}
+
+/* Booking Type Selector */
+.booking-type-selector {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.type-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-xs);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--bg-soft);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.type-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.type-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.1rem;
+}
+
+.type-btn.active .type-name {
+  color: var(--text-white);
+}
+
+.type-desc {
+  font-size: 0.55rem;
+  color: var(--text-light);
+  margin-bottom: 0.1rem;
+  text-align: center;
+}
+
+.type-btn.active .type-desc {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.type-min {
+  font-size: 0.5rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.1rem 0.3rem;
+  border-radius: var(--radius-full);
+}
+
+.type-btn.active .type-min {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-white);
+}
+
+/* Duration Controls */
+.duration-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.duration-controls button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: var(--bg-soft);
+  color: var(--text-medium);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.duration-controls button:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--text-white);
+}
+
+.duration-controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.duration-controls input {
+  width: 60px;
+  height: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--bg-white);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.duration-presets {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.duration-presets button {
+  width: auto;
+  height: 24px;
+  padding: 0 0.4rem;
+  font-size: 0.55rem;
+  background: var(--bg-soft);
+  color: var(--text-medium);
+  border-radius: var(--radius-full);
+}
+
+.duration-presets button:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Auto Controls (Disabled) */
+.auto-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.auto-controls.disabled {
+  opacity: 0.7;
+}
+
+.auto-controls button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: var(--bg-soft);
+  color: var(--text-medium);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.auto-controls input {
+  width: 60px;
+  height: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--bg-soft);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-medium);
+  cursor: not-allowed;
+}
+
+.info-note {
+  font-size: 0.55rem;
+  color: var(--text-light);
+  margin: 0.1rem 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.info-note svg {
+  color: var(--primary);
+  font-size: 0.5rem;
+}
+
+/* Checkbox Group */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.65rem;
+  color: var(--text-medium);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 12px;
+  height: 12px;
+  accent-color: var(--primary);
+}
+
+/* Calculate Button */
+.calculate-btn {
+  background: var(--primary);
+  color: var(--text-white);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: var(--spacing-xs);
+}
+
+.calculate-btn:hover:not(:disabled) {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.calculate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Error Message */
+.error-message {
+  font-size: 0.6rem;
+  color: var(--danger);
+  margin: 0.1rem 0 0 0;
+}
+
+/* ===== PRICE RESULT - SHOWN ONLY AFTER CALCULATION ===== */
+.price-result {
+  margin-top: var(--spacing-md);
+  border-top: 2px dashed var(--primary-soft);
+  padding-top: var(--spacing-md);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Price Breakdown */
+.price-breakdown {
+  background: var(--bg-soft);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.price-breakdown h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 var(--spacing-xs) 0;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid var(--primary-soft);
+}
+
+.breakdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.2rem 0;
+  font-size: 0.65rem;
+  color: var(--text-medium);
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.05);
+}
+
+.breakdown-item:last-child {
+  border-bottom: none;
+}
+
+.breakdown-item.discount {
+  color: var(--success);
+}
+
+.breakdown-item.subtotal {
+  font-weight: 600;
+  color: var(--text-dark);
+  background: var(--bg-white);
+  padding: 0.25rem 0.3rem;
+  border-radius: var(--radius-sm);
+  margin: 0.1rem 0;
+}
+
+.breakdown-item.total {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.75rem;
+  padding-top: 0.25rem;
+  margin-top: 0.1rem;
+  border-top: 2px solid var(--primary);
+}
+
+.total-price {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--primary);
+}
+
+.total-price svg {
+  font-size: 0.6rem;
+}
+
+/* Price Actions */
+.price-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.price-note {
+  font-size: 0.6rem;
+  color: var(--text-light);
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.2rem;
+  background: var(--warning-soft);
+  padding: 0.3rem 0.4rem;
+  border-radius: var(--radius-sm);
+  border-left: 2px solid var(--warning);
+}
+
+.price-note svg {
+  color: var(--warning);
+  font-size: 0.6rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.download-quote,
+.proceed-booking {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.download-quote {
+  background: var(--bg-soft);
+  color: var(--text-medium);
+}
+
+.download-quote:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.download-quote:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.proceed-booking {
+  background: var(--primary);
+  color: var(--text-white);
+}
+
+.proceed-booking:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.download-quote svg,
+.proceed-booking svg {
+  font-size: 0.6rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .pricing-calculator {
+    max-width: 100%;
+  }
+}
+
+/* Mobile Landscape */
+@media (max-width: 576px) {
+  .booking-type-selector {
+    flex-direction: column;
+  }
+  
+  .duration-controls {
+    flex-wrap: wrap;
+  }
+  
+  .duration-presets {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .vehicle-info-banner {
+    flex-wrap: wrap;
+  }
+  
+  .vehicle-status {
+    margin-left: auto;
+  }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+  .pricing-calculator {
+    padding: var(--spacing-sm);
+  }
+  
+  .calculator-header h3 {
+    font-size: 0.85rem;
+  }
+  
+  .vehicle-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+  
+  .vehicle-number {
+    font-size: 0.7rem;
+  }
+  
+  .vehicle-model {
+    font-size: 0.55rem;
+  }
+  
+  .type-name {
+    font-size: 0.65rem;
+  }
+  
+  .type-desc {
+    font-size: 0.5rem;
+  }
+  
+  .duration-controls input {
+    width: 50px;
+  }
+  
+  .duration-presets button {
+    font-size: 0.5rem;
+    padding: 0 0.3rem;
+  }
+  
+  .checkbox-label {
+    font-size: 0.6rem;
+  }
+  
+  .calculate-btn {
+    font-size: 0.7rem;
+    padding: 0.35rem;
+  }
+  
+  .price-breakdown h4 {
+    font-size: 0.7rem;
+  }
+  
+  .breakdown-item {
+    font-size: 0.6rem;
+  }
+  
+  .breakdown-item.total {
+    font-size: 0.7rem;
+  }
+  
+  .price-note {
+    font-size: 0.55rem;
+  }
+  
+  .download-quote,
+  .proceed-booking {
+    font-size: 0.6rem;
+  }
+}
+
+/* Very Small Mobile */
+@media (max-width: 360px) {
+  .vehicle-info-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .vehicle-details {
+    width: 100%;
+  }
+  
+  .vehicle-status {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+  
+  .duration-controls {
+    justify-content: center;
+  }
+  
+  .duration-presets {
+    flex-wrap: wrap;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .price-result,
+  .calculate-btn,
+  .download-quote,
+  .proceed-booking {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-white: #1a1a2a;
+    --bg-soft: #2a2a3a;
+    --text-dark: #e0e0e0;
+    --text-medium: #b0b0b0;
+    --text-light: #808080;
+    --primary-soft: #2a3a5a;
+    --accent-soft: #3a2a3a;
+    --success-soft: #1a3a3a;
+    --warning-soft: #3a3a1a;
+  }
+  
+  .vehicle-info-banner {
+    background: linear-gradient(135deg, #2a3a5a, #3a2a3a);
+  }
+  
+  .selected-format,
+  .price-breakdown {
+    background: var(--bg-white);
+  }
+}

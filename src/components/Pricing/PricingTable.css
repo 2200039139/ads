@@ -1,0 +1,322 @@
+/* src/components/Pricing/PricingTable.css */
+
+.pricing-table-wrapper {
+  overflow-x: auto;
+  margin: 2rem 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: white;
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  min-width: 1200px;
+}
+
+.pricing-table thead tr {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+}
+
+.pricing-table th {
+  padding: 1.2rem 1rem;
+  text-align: left;
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.pricing-table td {
+  padding: 1.2rem 1rem;
+  border-bottom: 1px solid #eef2f6;
+  vertical-align: middle;
+}
+
+.pricing-table tbody tr:hover {
+  background-color: #f8faff;
+}
+
+.pricing-table tbody tr.popular-row {
+  background-color: #fff9e6;
+  border-left: 4px solid #fbbf24;
+}
+
+/* Format Column */
+.format-cell .format-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+.format-cell strong {
+  font-size: 1rem;
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.format-cell .format-desc {
+  font-size: 0.85rem;
+  color: #718096;
+  line-height: 1.4;
+}
+
+.format-cell .popular-badge {
+  display: inline-block;
+  background: #fbbf24;
+  color: #92400e;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* Price Column */
+.price-cell {
+  font-weight: 600;
+  min-width: 120px;
+}
+
+.price-cell.highlight {
+  background: #f0f9ff;
+  position: relative;
+}
+
+.price-cell.highlight::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #2563eb;
+}
+
+.price-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.price-amount {
+  font-size: 1.1rem;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+}
+
+.savings-badge {
+  display: inline-block;
+  background: #48bb78;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Duration Column */
+.duration-cell .duration-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.duration-cell .duration-local,
+.duration-cell .duration-regional {
+  font-size: 0.9rem;
+  color: #4a5568;
+  display: block;
+  line-height: 1.4;
+}
+
+.duration-cell .duration-local {
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.duration-cell .duration-regional {
+  color: #718096;
+  font-size: 0.85rem;
+}
+
+.duration-cell strong {
+  font-weight: 600;
+  margin-right: 4px;
+  color: #2d3748;
+  min-width: 60px;
+  display: inline-block;
+}
+
+/* Dimensions Column */
+.dimensions-cell {
+  color: #4a5568;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* Table Footer */
+.table-footer {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.notes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.note-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4a5568;
+  font-size: 0.9rem;
+  flex: 1 1 auto;
+  min-width: 250px;
+}
+
+.note-icon {
+  color: #2563eb;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Table Legend */
+.table-legend {
+  display: flex;
+  gap: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #4a5568;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.legend-color.highlight {
+  background: #f0f9ff;
+  border: 2px solid #2563eb;
+}
+
+.legend-color.popular {
+  background: #fff9e6;
+  border: 2px solid #fbbf24;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .pricing-table-wrapper {
+    margin: 1rem -1rem;
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid #e2e8f0;
+  }
+  
+  .notes-list {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .table-legend {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .duration-cell .duration-local,
+  .duration-cell .duration-regional {
+    font-size: 0.85rem;
+  }
+  
+  .pricing-table th {
+    font-size: 0.85rem;
+    padding: 1rem 0.75rem;
+  }
+  
+  .pricing-table td {
+    padding: 1rem 0.75rem;
+  }
+}
+
+/* Tooltip for additional info */
+.duration-cell {
+  position: relative;
+}
+
+.duration-cell .duration-info {
+  cursor: help;
+}
+
+.duration-cell .duration-info:hover::after {
+  content: "Local: Within 50km radius of Agrippalli\nRegional: All areas in AP & Telangana outside 50km";
+  position: absolute;
+  background: #1e293b;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  white-space: pre-line;
+  z-index: 10;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 220px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  line-height: 1.5;
+  pointer-events: none;
+  margin-bottom: 8px;
+}
+
+/* Animation for hover effects */
+.price-cell.highlight {
+  transition: all 0.2s ease;
+}
+
+.price-cell.highlight:hover {
+  background: #dbeafe;
+}
+
+/* Print styles */
+@media print {
+  .pricing-table-wrapper {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+  
+  .savings-badge,
+  .popular-badge,
+  .note-icon {
+    background: none;
+    color: #000;
+    border: 1px solid #000;
+  }
+}

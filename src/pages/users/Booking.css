@@ -1,0 +1,1346 @@
+/* Booking Page - Complete Fixed Split Layout & Full Page */
+.booking-page {
+  overflow-x: hidden;
+  background: #ffffff;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Container */
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  width: 100%;
+}
+
+/* ===== HERO SECTION ===== */
+.booking-hero {
+  background: linear-gradient(145deg, #f8fcff, #f0f7ff);
+  padding: 60px 0 48px;
+  border-bottom: 1px solid #e6edf4;
+  width: 100%;
+}
+
+.booking-hero .hero-content {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.booking-hero h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #0a1e3c;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.booking-hero p {
+  font-size: 1.1rem;
+  color: #4a5a72;
+  margin-bottom: 32px;
+  line-height: 1.6;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Hero Features - Side by Side */
+.hero-features {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+/* pages/Booking.css - Add these styles */
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+}
+
+.booking-form-container {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.booking-price-sidebar {
+  position: relative;
+}
+
+.price-prompt {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 100px;
+}
+
+.price-prompt h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 8px 0;
+}
+
+.price-prompt p {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.calculate-sidebar-btn {
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.calculate-sidebar-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.calculate-sidebar-btn.disabled,
+.calculate-sidebar-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.calculate-sidebar-btn .spinner {
+  animation: spin 1s linear infinite;
+}
+
+.form-completion-status {
+  margin: 20px 0;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.status-item:last-child {
+  margin-bottom: 0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.completed {
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.status-dot.pending {
+  background: #9ca3af;
+}
+
+.status-check {
+  color: #10b981;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.status-pending {
+  color: #9ca3af;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.form-incomplete-note {
+  margin-top: 16px;
+  padding: 12px;
+  background: #fff3cd;
+  color: #856404;
+  border-radius: 6px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.price-warning {
+  background: #fff3cd;
+  border: 1px solid #ffeeba;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.price-warning p {
+  color: #856404;
+  margin-bottom: 16px;
+}
+
+.calculate-before-submit-btn {
+  padding: 12px 24px;
+  background: #f59e0b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.calculate-before-submit-btn:hover {
+  background: #d97706;
+}
+
+.calculate-before-submit-btn:disabled {
+  background: #fbbf24;
+  cursor: not-allowed;
+}
+
+.submit-booking-btn {
+  padding: 16px 32px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.submit-booking-btn:hover:not(:disabled) {
+  background: #059669;
+}
+
+.submit-booking-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.submit-booking-btn .spinner {
+  animation: spin 1s linear infinite;
+}
+
+.booking-submit {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .booking-price-sidebar {
+    order: -1;
+  }
+  
+  .price-prompt,
+  .price-estimation {
+    position: static;
+  }
+}
+.hero-features .feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #1e2b3c;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.hero-features .feature svg {
+  color: #10b981;
+  font-size: 1.1rem;
+}
+
+/* ===== BOOKING PROGRESS SECTION ===== */
+.booking-progress-section {
+  padding: 32px 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f4f8;
+  width: 100%;
+}
+
+/* ===== BOOKING MAIN - FULL PAGE SPLIT LAYOUT ===== */
+.booking-main {
+  padding: 48px 0 60px;
+  background: #f8fcff;
+  min-height: 800px;
+  width: 100%;
+}
+
+/* Split Layout - Form & Summary Side by Side */
+
+
+/* Left Column - Booking Form Container */
+.booking-form-container {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.02);
+  border: 1px solid #f0f4f8;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.booking-form-container:hover {
+  border-color: #2563eb;
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.04);
+  transform: translateY(-2px);
+}
+
+.booking-form-container .form-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e6edf4;
+}
+
+.booking-form-container .form-header h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0a1e3c;
+  margin-bottom: 8px;
+}
+
+.booking-form-container .form-header p {
+  font-size: 0.9rem;
+  color: #5e6f8c;
+  margin: 0;
+}
+
+/* Right Column - Booking Summary Container */
+.booking-summary-container {
+  position: sticky;
+  top: 100px;
+  width: 100%;
+  height: fit-content;
+}
+
+/* ===== BOOKING COMPLETE ===== */
+.booking-complete {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 36px;
+  padding: 56px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.03);
+  border: 1px solid #f0f4f8;
+  text-align: center;
+  width: 100%;
+}
+
+.success-icon {
+  width: 96px;
+  height: 96px;
+  background: #f0fdf4;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  border: 2px solid #dcfce7;
+}
+
+.success-icon svg {
+  font-size: 3.6rem;
+  color: #10b981;
+}
+
+.booking-complete h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0a1e3c;
+  margin-bottom: 16px;
+}
+
+.booking-id {
+  font-size: 1.1rem;
+  color: #5e6f8c;
+  margin-bottom: 24px;
+  padding: 12px 28px;
+  background: #f8fafc;
+  border-radius: 60px;
+  display: inline-block;
+  border: 1px solid #e2e8f0;
+}
+
+.booking-id strong {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.success-message {
+  font-size: 1rem;
+  color: #4a5a72;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  padding: 0 24px;
+}
+
+/* WhatsApp Connect */
+.whatsapp-connect {
+  background: #f0fdf4;
+  border-radius: 24px;
+  padding: 36px;
+  margin-bottom: 40px;
+  border: 1px solid #dcfce7;
+}
+
+.whatsapp-connect h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0a1e3c;
+  margin-bottom: 10px;
+}
+
+.whatsapp-connect p {
+  font-size: 0.95rem;
+  color: #5e6f8c;
+  margin-bottom: 24px;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 40px;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  border-radius: 60px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  border: 1px solid #25D366;
+}
+
+.whatsapp-btn:hover {
+  background: #20b859;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.2);
+}
+
+/* Next Steps */
+.next-steps {
+  margin-bottom: 40px;
+}
+
+.next-steps h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0a1e3c;
+  margin-bottom: 28px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.step {
+  text-align: center;
+  padding: 24px;
+  background: #f8fcff;
+  border-radius: 20px;
+  border: 1px solid #e6edf4;
+  transition: all 0.2s ease;
+}
+
+.step:hover {
+  transform: translateY(-4px);
+  border-color: #2563eb;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+}
+
+.step-number {
+  width: 44px;
+  height: 44px;
+  background: #2563eb;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 auto 16px;
+}
+
+.step h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0a1e3c;
+  margin-bottom: 8px;
+}
+
+.step p {
+  font-size: 0.8rem;
+  color: #5e6f8c;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.home-btn,
+.portfolio-btn {
+  padding: 14px 32px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.home-btn {
+  background: #2563eb;
+  color: white;
+  border: 1px solid #2563eb;
+}
+
+.home-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.2);
+}
+
+.portfolio-btn {
+  background: #ffffff;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.portfolio-btn:hover {
+  background: #f0f7ff;
+  transform: translateY(-3px);
+}
+
+/* ===== QUICK QUOTE SECTION ===== */
+.quick-quote-section {
+  padding: 60px 0;
+  background: #ffffff;
+  border-top: 1px solid #e6edf4;
+  border-bottom: 1px solid #e6edf4;
+  width: 100%;
+}
+
+.quick-quote-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.quick-quote-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.quick-quote-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0a1e3c;
+  margin-bottom: 12px;
+}
+
+.quick-quote-header p {
+  font-size: 1rem;
+  color: #5e6f8c;
+}
+
+/* ===== PAYMENT METHODS SECTION ===== */
+.payment-methods-section {
+  padding: 60px 0;
+  background: #f8fcff;
+  border-bottom: 1px solid #e6edf4;
+  width: 100%;
+}
+
+/* ===== FAQ SECTION ===== */
+.booking-faq {
+  padding: 60px 0;
+  background: #ffffff;
+  width: 100%;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0a1e3c;
+  margin-bottom: 12px;
+}
+
+.section-header p {
+  font-size: 1rem;
+  color: #5e6f8c;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.faq-item {
+  background: #f8fcff;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid #e6edf4;
+  transition: all 0.2s ease;
+}
+
+.faq-item:hover {
+  border-color: #2563eb;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.02);
+  transform: translateY(-3px);
+}
+
+.faq-item h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0a1e3c;
+  margin-bottom: 12px;
+}
+
+.faq-item p {
+  font-size: 0.85rem;
+  color: #5e6f8c;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ===== MOBILE RESPONSIVE - COMPLETE STACK LAYOUT ===== */
+
+/* Tablet Landscape */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 24px;
+  }
+  
+  .booking-layout {
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+  }
+  
+  .booking-form-container {
+    padding: 28px;
+  }
+  
+  .booking-form-container .form-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .booking-complete {
+    padding: 48px;
+  }
+  
+  .booking-complete h2 {
+    font-size: 2rem;
+  }
+  
+  .quick-quote-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .section-header h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Tablet Portrait - Stack Layout Activated */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  /* Hero Section */
+  .booking-hero {
+    padding: 48px 0 36px;
+  }
+
+  .booking-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .booking-hero p {
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+  }
+
+  .hero-features {
+    gap: 24px;
+  }
+
+  .hero-features .feature {
+    font-size: 0.85rem;
+  }
+
+  .hero-features .feature svg {
+    font-size: 0.95rem;
+  }
+
+  /* Split Layout - Stack Vertically */
+  .booking-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .booking-form-container {
+    padding: 28px;
+    order: 2;
+  }
+
+  .booking-summary-container {
+    position: static;
+    order: 1;
+    margin-bottom: 0;
+  }
+
+  .booking-form-container .form-header h2 {
+    font-size: 1.4rem;
+  }
+
+  /* Booking Complete */
+  .booking-complete {
+    padding: 40px 28px;
+  }
+
+  .booking-complete h2 {
+    font-size: 1.8rem;
+  }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .success-icon svg {
+    font-size: 3rem;
+  }
+
+  .booking-id {
+    font-size: 1rem;
+    padding: 10px 24px;
+  }
+
+  .success-message {
+    font-size: 0.95rem;
+    padding: 0 16px;
+  }
+
+  .whatsapp-connect {
+    padding: 28px;
+  }
+
+  .whatsapp-connect h3 {
+    font-size: 1.2rem;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .step {
+    padding: 22px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .home-btn,
+  .portfolio-btn {
+    width: 100%;
+    text-align: center;
+    padding: 14px 28px;
+  }
+
+  /* Quick Quote */
+  .quick-quote-section {
+    padding: 48px 0;
+  }
+
+  .quick-quote-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .quick-quote-header p {
+    font-size: 0.9rem;
+  }
+
+  /* FAQ */
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .section-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .section-header p {
+    font-size: 0.9rem;
+  }
+
+  .faq-item {
+    padding: 24px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  /* Hero Section */
+  .booking-hero {
+    padding: 40px 0 32px;
+  }
+
+  .booking-hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .booking-hero p {
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-features {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .hero-features .feature {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.8rem;
+  }
+
+  .hero-features .feature svg {
+    font-size: 0.9rem;
+  }
+
+  /* Booking Progress */
+  .booking-progress-section {
+    padding: 24px 0 16px;
+  }
+
+  /* Booking Form */
+  .booking-form-container {
+    padding: 22px;
+  }
+
+  .booking-form-container .form-header {
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+  }
+
+  .booking-form-container .form-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .booking-form-container .form-header p {
+    font-size: 0.8rem;
+  }
+
+  /* Booking Complete */
+  .booking-complete {
+    padding: 32px 20px;
+    border-radius: 28px;
+  }
+
+  .booking-complete h2 {
+    font-size: 1.5rem;
+  }
+
+  .success-icon {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 22px;
+  }
+
+  .success-icon svg {
+    font-size: 2.6rem;
+  }
+
+  .booking-id {
+    font-size: 0.9rem;
+    padding: 8px 20px;
+  }
+
+  .success-message {
+    font-size: 0.85rem;
+    padding: 0;
+    margin-bottom: 32px;
+  }
+
+  .whatsapp-connect {
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+
+  .whatsapp-connect h3 {
+    font-size: 1.1rem;
+  }
+
+  .whatsapp-connect p {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+  }
+
+  .whatsapp-btn {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 0.9rem;
+  }
+
+  .next-steps h3 {
+    font-size: 1.1rem;
+    margin-bottom: 22px;
+  }
+
+  .step {
+    padding: 20px;
+  }
+
+  .step-number {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+
+  .step h4 {
+    font-size: 0.95rem;
+  }
+
+  .step p {
+    font-size: 0.75rem;
+  }
+
+  .action-buttons {
+    margin-top: 20px;
+    gap: 14px;
+  }
+
+  .home-btn,
+  .portfolio-btn {
+    padding: 12px 24px;
+    font-size: 0.85rem;
+  }
+
+  /* Quick Quote */
+  .quick-quote-section {
+    padding: 40px 0;
+  }
+
+  .quick-quote-header {
+    margin-bottom: 28px;
+  }
+
+  .quick-quote-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .quick-quote-header p {
+    font-size: 0.8rem;
+  }
+
+  /* Payment Methods */
+  .payment-methods-section {
+    padding: 40px 0;
+  }
+
+  /* FAQ */
+  .booking-faq {
+    padding: 40px 0;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .section-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .section-header p {
+    font-size: 0.8rem;
+  }
+
+  .faq-item {
+    padding: 22px;
+  }
+
+  .faq-item h4 {
+    font-size: 0.95rem;
+  }
+
+  .faq-item p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 360px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .booking-hero h1 {
+    font-size: 1.3rem;
+  }
+
+  .booking-hero p {
+    font-size: 0.8rem;
+  }
+
+  .booking-form-container {
+    padding: 18px;
+  }
+
+  .booking-form-container .form-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .booking-complete {
+    padding: 24px 16px;
+  }
+
+  .booking-complete h2 {
+    font-size: 1.3rem;
+  }
+
+  .success-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .success-icon svg {
+    font-size: 2.2rem;
+  }
+
+  .booking-id {
+    font-size: 0.8rem;
+    padding: 6px 16px;
+  }
+
+  .whatsapp-connect {
+    padding: 20px;
+  }
+
+  .whatsapp-connect h3 {
+    font-size: 1rem;
+  }
+
+  .whatsapp-btn {
+    padding: 12px 20px;
+    font-size: 0.85rem;
+  }
+
+  .step {
+    padding: 18px;
+  }
+
+  .quick-quote-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .faq-item {
+    padding: 20px;
+  }
+}
+
+/* ===== SIDE BY SIDE CONTAINERS ON MOBILE ===== */
+
+/* Hero Features - Side by Side until 480px */
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero-features {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    padding-bottom: 12px;
+    justify-content: flex-start;
+    scrollbar-width: thin;
+  }
+
+  .hero-features::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .hero-features::-webkit-scrollbar-track {
+    background: #f0f4f8;
+    border-radius: 10px;
+  }
+
+  .hero-features::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 10px;
+  }
+
+  .hero-features .feature {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Steps Grid - Side by Side on Mobile */
+@media (min-width: 481px) and (max-width: 768px) {
+  .steps-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 20px;
+    padding-bottom: 16px;
+    scrollbar-width: thin;
+  }
+
+  .steps-grid::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .steps-grid::-webkit-scrollbar-track {
+    background: #f0f4f8;
+    border-radius: 10px;
+  }
+
+  .steps-grid::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 10px;
+  }
+
+  .steps-grid .step {
+    flex: 0 0 280px;
+    min-width: 280px;
+  }
+}
+
+/* FAQ Grid - Side by Side on Mobile */
+@media (min-width: 481px) and (max-width: 768px) {
+  .faq-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 20px;
+    padding-bottom: 16px;
+    scrollbar-width: thin;
+  }
+
+  .faq-grid::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .faq-grid::-webkit-scrollbar-track {
+    background: #f0f4f8;
+    border-radius: 10px;
+  }
+
+  .faq-grid::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 10px;
+  }
+
+  .faq-grid .faq-item {
+    flex: 0 0 300px;
+    min-width: 300px;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.booking-complete {
+  animation: fadeInUp 0.6s ease;
+}
+
+.booking-form-container {
+  animation: fadeIn 0.5s ease;
+}
+
+/* ===== TOUCH DEVICE OPTIMIZATIONS ===== */
+@media (hover: none) and (pointer: coarse) {
+  .step:active,
+  .faq-item:active,
+  .whatsapp-btn:active,
+  .home-btn:active,
+  .portfolio-btn:active,
+  .booking-form-container:active {
+    transform: scale(0.98);
+  }
+
+  .hero-features,
+  .steps-grid,
+  .faq-grid {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ===== DARK MODE SUPPORT - LIGHT THEME ONLY ===== */
+@media (prefers-color-scheme: dark) {
+  .booking-page,
+  .booking-form-container,
+  .booking-complete,
+  .faq-item {
+    background: #ffffff;
+  }
+
+  .booking-hero {
+    background: linear-gradient(145deg, #f8fcff, #f0f7ff);
+  }
+
+  .step {
+    background: #f8fcff;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .booking-hero,
+  .booking-progress-section,
+  .quick-quote-section,
+  .payment-methods-section,
+  .booking-faq,
+  .whatsapp-connect,
+  .action-buttons {
+    display: none;
+  }
+
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form-container {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+
+  .booking-complete {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+  .booking-complete,
+  .booking-form-container,
+  .step,
+  .faq-item,
+  .whatsapp-btn,
+  .home-btn,
+  .portfolio-btn {
+    animation: none;
+    transition: none;
+  }
+}
+
+.booking-form-container:focus-visible,
+.booking-complete:focus-visible,
+.whatsapp-btn:focus-visible,
+.home-btn:focus-visible,
+.portfolio-btn:focus-visible,
+.faq-item:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ===== LOADING STATE ===== */
+.booking-main.loading {
+  position: relative;
+  min-height: 400px;
+}
+
+.booking-main.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}

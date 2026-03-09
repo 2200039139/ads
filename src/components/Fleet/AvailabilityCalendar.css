@@ -1,0 +1,460 @@
+.availability-calendar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  background: white;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+  border: 1px solid #f0f0f0;
+}
+
+.calendar-grid {
+  background: white;
+  border-radius: 16px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.calendar-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.calendar-header h3 svg {
+  color: #2563eb;
+  font-size: 0.9rem;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.nav-btn svg {
+  font-size: 0.75rem;
+}
+
+.current-month {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+  min-width: 140px;
+  text-align: center;
+}
+
+.week-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.week-days div {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  padding: 8px 4px;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  background: white;
+  border: 1px solid #f1f5f9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.calendar-day:hover:not(.empty):not(.past) {
+  background: #f8fafc;
+  border-color: #2563eb;
+}
+
+.calendar-day.today {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.calendar-day.selected {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.calendar-day.selected .day-number {
+  color: white;
+}
+
+.calendar-day.past {
+  background: #f8fafc;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.calendar-day.empty {
+  background: #f8fafc;
+  border-color: #f1f5f9;
+  cursor: default;
+}
+
+.day-number {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.availability-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.5rem;
+  padding: 2px 4px;
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.unavailable-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.5rem;
+  padding: 2px 4px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  color: #64748b;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot.available {
+  background: #dcfce7;
+  border: 1px solid #166534;
+}
+
+.dot.selected {
+  background: #2563eb;
+}
+
+.dot.past {
+  background: #e2e8f0;
+}
+
+.dot.today {
+  background: #eff6ff;
+  border: 1px solid #2563eb;
+}
+
+.available-vehicles {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.available-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.available-header h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.available-header h4 svg {
+  color: #2563eb;
+}
+
+.available-count {
+  padding: 4px 12px;
+  background: #2563eb;
+  color: white;
+  border-radius: 30px;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.vehicles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.vehicle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vehicle-item:hover {
+  border-color: #2563eb;
+  background: #f8fafc;
+}
+
+.vehicle-item.selected {
+  border: 2px solid #2563eb;
+  background: #eff6ff;
+}
+
+.vehicle-info-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vehicle-icon-mini {
+  font-size: 1rem;
+  color: #2563eb;
+}
+
+.vehicle-info-mini div {
+  display: flex;
+  flex-direction: column;
+}
+
+.vehicle-info-mini strong {
+  font-size: 0.8rem;
+  color: #0f172a;
+}
+
+.vehicle-reg {
+  font-size: 0.6rem;
+  color: #64748b;
+}
+
+.vehicle-status-mini {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-icon {
+  font-size: 0.7rem;
+}
+
+.status-icon.available {
+  color: #10b981;
+}
+
+.vehicle-status-mini span {
+  font-size: 0.65rem;
+  color: #475569;
+}
+
+.booking-prompt {
+  background: #2563eb;
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.booking-prompt p {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.proceed-booking-btn {
+  padding: 8px 20px;
+  background: white;
+  color: #2563eb;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.proceed-booking-btn:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.view-all-link {
+  text-align: right;
+  margin-top: 16px;
+}
+
+.view-all-link a {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.view-all-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .availability-calendar {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .availability-calendar {
+    padding: 20px;
+  }
+
+  .calendar-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .calendar-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .current-month {
+    min-width: auto;
+  }
+
+  .calendar-days {
+    gap: 2px;
+  }
+
+  .calendar-day {
+    padding: 4px 2px;
+  }
+
+  .day-number {
+    font-size: 0.7rem;
+  }
+
+  .availability-badge,
+  .unavailable-badge {
+    display: none;
+  }
+
+  .available-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .booking-prompt {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .proceed-booking-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .availability-calendar {
+    padding: 16px;
+  }
+
+  .week-days div {
+    font-size: 0.6rem;
+  }
+
+  .calendar-day {
+    padding: 2px;
+  }
+
+  .vehicle-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .vehicle-status-mini {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

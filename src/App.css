@@ -1,0 +1,103 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+/* ============================================================
+   app-layout-fix.css
+   Add this to your main App.css or index.css
+   This fixes the dropdown being clipped by layout containers
+   ============================================================ */
+
+/* Ensure the root layout never clips the header dropdown */
+html, body, #root {
+  overflow-x: clip;    /* clip horizontal scroll without creating stacking context */
+}
+
+/* If you have a sidebar layout wrapper, make sure it doesn't clip */
+/* Common class names — add yours if different */
+.app,
+.app-wrapper,
+.layout,
+.main-layout,
+.page-wrapper,
+.content-wrapper {
+  overflow: visible !important;
+}
+
+/* Your main content area can still scroll vertically */
+.main-content,
+.page-content,
+main {
+  overflow-y: auto;
+  overflow-x: clip;
+}
+::-webkit-scrollbar-track {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* Selection Styles */
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease;
+}
